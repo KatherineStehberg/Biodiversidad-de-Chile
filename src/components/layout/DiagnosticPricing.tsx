@@ -23,9 +23,13 @@ export default function DiagnosticPricing() {
               Elige el plan que mejor se adapte a las necesidades de monitoreo de biodiversidad de tu proyecto.
             </p>
           </div>
-          <button className="border border-neutral-700 hover:border-neutral-500 text-white px-6 py-3 rounded-lg transition-colors text-sm font-medium">
-            Ver comparativa completa
-          </button>
+          {/* No hay una tabla comparativa publicada: se solicita por contacto. */}
+          <a
+            href="/contact?asunto=Comparativa%20de%20planes%20Diagn%C3%B3stico%20Express"
+            className="border border-neutral-700 hover:border-neutral-500 text-white px-6 py-3 rounded-lg transition-colors text-sm font-medium"
+          >
+            Solicitar comparativa completa
+          </a>
         </div>
 
         {/* Pricing Cards */}
