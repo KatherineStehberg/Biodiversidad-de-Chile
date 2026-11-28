@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function TermsOfUse() {
   return (
     <main className="bg-neutral-950 text-white">
@@ -11,7 +13,7 @@ export default function TermsOfUse() {
           <section>
             <h2 className="text-xl font-semibold text-white">1. Aceptación</h2>
             <p className="mt-2">
-              Al acceder y utilizar la plataforma Bio2 (Biodiversidad.cl), aceptas estos Términos de Uso. Si no estás de
+              Al acceder y utilizar el portal Biodiversidad.cl, aceptas estos Términos de Uso. Si no estás de
               acuerdo, debes abstenerte de utilizar el servicio.
             </p>
           </section>
@@ -70,9 +72,9 @@ export default function TermsOfUse() {
             <h2 className="text-xl font-semibold text-white">8. Contacto</h2>
             <p className="mt-2">
               Para consultas sobre estos Términos de Uso, contáctanos desde la página de{' '}
-              <a href="/landing#formulario" className="text-green-400 transition hover:text-green-500">
+              <Link href="/contact" className="text-green-400 transition hover:text-green-500">
                 Contacto
-              </a>
+              </Link>
               .
             </p>
           </section>

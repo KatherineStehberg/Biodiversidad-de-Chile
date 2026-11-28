@@ -17,8 +17,8 @@ const techLinks = [
 ]
 
 const legalLinks = [
-  { label: 'Política de Privacidad', href: '/landing/privacity' },
-  { label: 'Términos de Uso', href: '/landing/terms' },
+  { label: 'Política de Privacidad', href: '/privacy' },
+  { label: 'Términos de Uso', href: '/terms' },
   { label: 'Contacto', href: '/contact' },
 ]
 

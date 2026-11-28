@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function PrivacyPolicy() {
   return (
     <main className="bg-neutral-950 text-white">
@@ -12,7 +14,7 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-semibold text-white">1. Alcance</h2>
             <p className="mt-2">
               Esta Política de Privacidad describe cómo Biodiversidad.cl recopila, utiliza y protege la información
-              personal cuando utilizas la plataforma Bio2 y sus funcionalidades asociadas.
+              personal cuando utilizas el portal Biodiversidad.cl y sus funcionalidades asociadas.
             </p>
           </section>
 
@@ -73,9 +75,9 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-semibold text-white">8. Contacto</h2>
             <p className="mt-2">
               Si tienes dudas sobre esta Política de Privacidad, contáctanos desde la página de{' '}
-              <a href="/landing#formulario" className="text-green-400 transition hover:text-green-500">
+              <Link href="/contact" className="text-green-400 transition hover:text-green-500">
                 Contacto
-              </a>
+              </Link>
               .
             </p>
           </section>

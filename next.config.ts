@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  async redirects() {
+    return [
+      // Rutas legales antiguas
+      { source: '/landing/privacity', destination: '/privacy', permanent: true },
+      { source: '/landing/terms', destination: '/terms', permanent: true },
+    ]
+  },
   images: {
     qualities: [25, 50, 75, 100],
     remotePatterns: [
