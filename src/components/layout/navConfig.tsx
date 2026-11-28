@@ -22,7 +22,7 @@ export const exploreItems: NavItem[] = [
   { label: 'Consultores', href: '/consultores', description: 'Profesionales y ofertas de trabajo', icon: <FaUserTie className="size-4" /> },
   { label: 'Marketplace', href: '/marketplace', description: 'Productos ecológicos', icon: <FaShoppingCart className="size-4" /> },
   { label: 'Educación', href: '/educacion', description: 'Cursos, guías y webinars', icon: <FaBook className="size-4" /> },
-  { label: 'Campañas', href: '/campanas', description: 'Apoya proyectos verificados', icon: <FaHandsHelping className="size-4" /> },
+  { label: 'Campañas', href: '/campanas', description: 'Proyectos ambientales de la comunidad', icon: <FaHandsHelping className="size-4" /> },
 ]
 
 /** Servicios de Biodiversidad.cl. */
