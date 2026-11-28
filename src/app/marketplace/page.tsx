@@ -37,7 +37,7 @@ async function getProducts(searchParams: Awaited<MarketplacePageProps['searchPar
       seller_id: string
       title: string
       description: string
-      price: number
+      price: number | null
       category: string
       images: string[]
       country?: string
@@ -75,7 +75,8 @@ async function getProducts(searchParams: Awaited<MarketplacePageProps['searchPar
           avatar: seller.avatar
         } : {
           _id: 'unknown',
-          name: 'Usuario no disponible',
+          // Sin vendedor: producto o servicio publicado por el propio portal
+          name: product.seller_id ? 'Usuario no disponible' : 'Biodiversidad.cl',
           avatar: undefined
         },
         location: {

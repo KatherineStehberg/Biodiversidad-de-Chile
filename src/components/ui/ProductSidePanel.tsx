@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import ContactGate from '@/components/ui/ContactGate'
+import { formatPrice } from '@/lib/utils'
 
 interface Product {
   _id: string
   title: string
   description: string
-  price: number
+  price: number | null
   category: string
   images: string[]
   seller: { _id: string; name: string; avatar?: string }
@@ -88,7 +89,7 @@ export default function ProductSidePanel({ product, onClose }: Props) {
           {/* Info */}
           <div>
             <h2 className="text-2xl font-bold">{product.title}</h2>
-            <p className="text-3xl font-extrabold text-green-400 mt-2">${product.price.toLocaleString('es-CL')} CLP</p>
+            <p className="text-3xl font-extrabold text-green-400 mt-2">{formatPrice(product.price)}</p>
           </div>
 
           <p className="text-gray-300 text-sm leading-relaxed">{product.description}</p>

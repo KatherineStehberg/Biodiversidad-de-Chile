@@ -6,6 +6,7 @@ import ProductSidePanel from './ProductSidePanel'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import Link from 'next/link'
 import { useHasSession } from '@/hooks/useHasSession'
+import { formatPrice } from '@/lib/utils'
 
 /** Evento que abre el formulario «Publicar producto» de SidebarFilters. */
 export const OPEN_PRODUCT_FORM_EVENT = 'marketplace:publicar-producto'
@@ -28,7 +29,7 @@ interface Product {
   _id: string
   title: string
   description: string
-  price: number
+  price: number | null
   category: string
   images: string[]
   seller: {
@@ -107,7 +108,7 @@ const ProductGrid = ({ productos, isLoading, pagination }: ProductGridProps) => 
                     <span className="inline-block rounded-full bg-green-900/20 border border-green-800/30 px-2.5 py-0.5 text-xs font-medium text-green-400">{producto.category}</span>
                     <h4 className="mt-2 text-base font-semibold text-white group-hover:text-green-300 transition-colors duration-200 line-clamp-1">{producto.title}</h4>
                     <p className="text-sm text-gray-500 mt-1 line-clamp-2 leading-snug">{producto.description}</p>
-                    <p className="text-green-400 font-bold text-lg mt-3">${producto.price.toLocaleString('es-CL')} CLP</p>
+                    <p className="text-green-400 font-bold text-lg mt-3">{formatPrice(producto.price)}</p>
                     <div className="mt-3 pt-3 border-t border-neutral-800">
                       <p className="text-xs text-gray-500">Por: <span className="text-gray-400">{producto.seller.name}</span></p>
                       <p className="text-xs text-gray-600">{producto.location.city}, {producto.location.country}</p>

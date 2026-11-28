@@ -8,3 +8,9 @@ export const getURL = () => {
 export function getErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback
 }
+
+/** Precio en CLP; sin precio definido muestra «Precio a consultar». */
+export function formatPrice(price: number | null | undefined): string {
+  if (price === null || price === undefined || Number.isNaN(Number(price))) return 'Precio a consultar'
+  return `$${Number(price).toLocaleString('es-CL')} CLP`
+}
