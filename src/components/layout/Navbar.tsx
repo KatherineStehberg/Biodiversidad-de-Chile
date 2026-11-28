@@ -28,17 +28,17 @@ export default function Navbar() {
       <NavbarLogo />
 
       {/* Desktop nav */}
-      <div className="hidden md:flex items-center gap-6">
+      <div className="hidden lg:flex items-center gap-4">
         <NavbarLinks />
         <NavbarLoginButton />
       </div>
 
       {/* Mobile hamburger */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-          className="p-1.5 rounded-lg hover:bg-white/5 transition-colors"
+          aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileOpen}
+          className="p-2.5 rounded-lg hover:bg-white/5 transition-colors"
         >
           {mobileOpen ? <HiX size={24} /> : <HiMenu size={24} />}
         </button>
