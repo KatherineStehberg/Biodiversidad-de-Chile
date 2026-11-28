@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { HiCheck, HiX } from 'react-icons/hi'
 import { LuSprout, LuTrees } from 'react-icons/lu'
+import { useHasSession } from '@/hooks/useHasSession'
 
 type Feature = { label: string; available: boolean }
 type Plan = {
@@ -73,7 +74,19 @@ function PlanIcon({ type }: { type?: 'seed' | 'sprout' | 'forest' }) {
   return <LuSprout className="text-green-400" size={18} />
 }
 
+/**
+ * Destino de cada botón. Aún no hay pago en línea conectado en esta rama
+ * (la integración con Flow está en fix/production-membership-payments), así que:
+ * - Semilla (gratis): /registro, o /dashboard si ya hay sesión.
+ * - Planes pagados: /contact con el plan en el asunto.
+ */
+function planHref(plan: Plan, hasSession: boolean | null) {
+  if (plan.id === 'semilla') return hasSession ? '/dashboard' : '/registro'
+  return `/contact?plan=${encodeURIComponent(plan.title)}`
+}
+
 function Membership() {
+  const hasSession = useHasSession()
   return (
     <section className="py-20 bg-neutral-950">
       <div className="max-w-5xl mx-auto px-4">
@@ -125,7 +138,7 @@ function Membership() {
               </div>
 
               <Link
-                href="/membresias"
+                href={planHref(p, hasSession)}
                 className={`block w-full text-center rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                   p.highlight
                     ? 'bg-green-600 hover:bg-green-500 text-white'
@@ -154,6 +167,11 @@ function Membership() {
             </div>
           ))}
         </div>
+
+        <p className="mt-8 text-center text-sm text-gray-500">
+          El pago en línea aún no está habilitado. Al elegir Brote o Bosque te llevamos al formulario de contacto
+          para activarlo contigo.
+        </p>
       </div>
     </section>
   )
