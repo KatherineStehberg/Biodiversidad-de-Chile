@@ -14,6 +14,9 @@ interface Recurso {
   created_at: string
 }
 
+// Se vuelve a consultar Supabase cada minuto (antes quedaba fijo desde el despliegue)
+export const revalidate = 60
+
 export default async function EducacionPage() {
   let recursos: Recurso[] = []
 
@@ -21,7 +24,7 @@ export default async function EducacionPage() {
     await dbConnect()
     const { data, error } = await supabase
       .from('resources')
-      .select('id,title,description,image,link,isActive,created_at')
+      .select('id,title,description,link,isActive,created_at')
       .eq('isActive', true)
       .order('created_at', { ascending: false })
     if (!error && data) recursos = data as unknown as Recurso[]

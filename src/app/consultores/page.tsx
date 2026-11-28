@@ -28,6 +28,9 @@ interface Offer {
   _id?: string
 }
 
+// Se vuelve a consultar Supabase cada minuto (antes quedaba fijo desde el despliegue)
+export const revalidate = 60
+
 export default async function ConsultoresPage() {
   let consultoresRaw: ConsultorRow[] = []
   let offers: Offer[] = []
