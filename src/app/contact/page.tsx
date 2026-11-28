@@ -1,12 +1,22 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { FiMail, FiMapPin, FiGlobe, FiArrowLeft, FiSend } from 'react-icons/fi'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+
+  // Rellenar el asunto desde la URL: /contact?asunto=... o /contact?plan=Brote
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const asunto = params.get('asunto')?.trim()
+    const plan = params.get('plan')?.trim()
+    const subject = asunto || (plan ? `Membresía ${plan}` : '')
+    if (subject) setForm((f) => (f.subject ? f : { ...f, subject: subject.slice(0, 150) }))
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -20,6 +30,7 @@ export default function ContactPage() {
           email: form.email,
           rubro: form.subject,
           comentarios: form.message,
+          origen: 'formulario_contacto',
           pais: '',
           ciudad: '',
           telefono: '',
@@ -53,9 +64,9 @@ export default function ContactPage() {
           <p className="text-gray-400">¿Tienes preguntas o quieres colaborar? Escríbenos.</p>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
           {[
-            { icon: FiMail, label: 'Email', value: 'contacto@biodiversidad.cl', href: 'mailto:contacto@biodiversidad.cl', link: true },
+            { icon: FiMail, label: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, link: true },
             { icon: FiMapPin, label: 'Ubicación', value: 'Santiago, Chile', href: null, link: false },
             { icon: FiGlobe, label: 'Web', value: 'biodiversidad.cl', href: 'https://biodiversidad.cl', link: true },
           ].map(({ icon: Icon, label, value, href, link }) => (
@@ -76,7 +87,7 @@ export default function ContactPage() {
         </div>
 
         {status === 'sent' ? (
-          <div className="bg-green-900/30 border border-green-600 rounded-xl p-8 text-center">
+          <div role="status" className="bg-green-900/30 border border-green-600 rounded-xl p-8 text-center">
             <div className="text-4xl mb-3">✅</div>
             <h2 className="text-white font-semibold text-xl mb-2">Mensaje enviado</h2>
             <p className="text-gray-300 mb-4">Te responderemos a la brevedad.</p>
@@ -129,7 +140,10 @@ export default function ContactPage() {
               />
             </div>
             {status === 'error' && (
-              <p className="text-red-400 text-sm">Error al enviar. Intenta nuevamente o escríbenos directamente al correo.</p>
+              <p role="alert" className="text-red-400 text-sm">
+                No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos a{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-red-300">{CONTACT_EMAIL}</a>.
+              </p>
             )}
             <button
               type="submit"
