@@ -5,7 +5,6 @@ import Navbar from './Navbar'
 import HomeNavbar from './HomeNavbar'
 import LandingNavbar from './LandingNavbar'
 import Footer from './Footer'
-import RevealOnScroll from './RevealOnScroll'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
@@ -34,7 +33,6 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
   return (
     <>
       <NavbarComponent />
-      <RevealOnScroll />
       <Breadcrumb />
       {children}
       <Footer />
