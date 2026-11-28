@@ -18,27 +18,29 @@ interface OfferItem {
 }
 
 export default function OfferGrid({ items }: { items?: OfferItem[] }) {
-  const sample = [
-    {
-      id: '1',
-      title: 'Búsqueda: Consultor en manejo de aguas',
-      description: 'Se busca consultor con experiencia en riego y gestión hídrica.',
-      location: { country: 'Chile', city: 'Santiago' },
-      contact: 'test@example.com'
-    },
-    {
-      id: '2',
-      title: 'Consultor en restauración ecológica',
-      description: 'Proyecto de restauración de cuencas.',
-      location: { country: 'Perú', city: 'Lima' },
-      contact: 'lima@example.com'
-    }
-  ];
-
-  const offers = items && items.length ? items : sample;
+  const offers = items ?? [];
 
   const [selected, setSelected] = useState<string | null>(null);
   const selectedOffer = offers.find(c => c.id === selected) || null;
+
+  if (offers.length === 0) {
+    return (
+      <section className="py-12 px-4 max-w-6xl mx-auto">
+        <div className="rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/60 px-6 py-12 text-center">
+          <h2 className="text-lg font-semibold text-white">Todavía no hay ofertas de trabajo publicadas</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-gray-400">
+            Si buscas consultores ambientales para un proyecto o convocatoria, publica la primera oferta.
+          </p>
+          <a
+            href="#publicar-oferta"
+            className="mt-6 inline-flex items-center rounded-full bg-green-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-500"
+          >
+            + Publicar oferta
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-12 px-4 max-w-6xl mx-auto">

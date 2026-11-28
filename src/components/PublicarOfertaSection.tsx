@@ -29,7 +29,7 @@ export default function PublicarOfertaSection() {
 
   return (
     <>
-      <section className="bg-green-700 py-16 text-white text-center">
+      <section id="publicar-oferta" className="scroll-mt-24 bg-green-700 py-16 text-white text-center">
         <div className="max-w-2xl mx-auto px-4 space-y-4">
           <div className="text-5xl">💼</div>
           <h3 className="text-2xl md:text-3xl font-bold">¿Representas una empresa o institución?</h3>
