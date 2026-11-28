@@ -11,9 +11,9 @@ const platformLinks = [
 
 const techLinks = [
   { label: 'Tecnología para la Sostenibilidad', href: '/tecnologia' },
-  { label: 'APIs Ambientales', href: '/tecnologia#servicios' },
-  { label: 'Dashboards ESG', href: '/tecnologia#servicios' },
-  { label: 'IA Aplicada', href: '/tecnologia#servicios' },
+  { label: 'APIs Ambientales', href: '/tecnologia#apis-ambientales' },
+  { label: 'Dashboards ESG', href: '/tecnologia#dashboards-esg' },
+  { label: 'IA Aplicada', href: '/tecnologia#ia-aplicada' },
 ]
 
 const legalLinks = [
@@ -109,7 +109,7 @@ export default function Footer() {
               ))}
             </ul>
             <Link
-              href="/tecnologia"
+              href="/contact?asunto=Asesor%C3%ADa%20tecnol%C3%B3gica"
               className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-green-700 to-teal-700 px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:from-green-600 hover:to-teal-600"
             >
               🌿 Solicitar asesoría tech

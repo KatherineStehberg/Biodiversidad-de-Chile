@@ -19,6 +19,7 @@ const services = [
     gradient: 'from-emerald-500 to-teal-600',
     glow: 'group-hover:shadow-emerald-900/40',
     badge: 'Datos Abiertos',
+    id: 'apis-ambientales',
     title: 'Integraciones con APIs Ambientales',
     description:
       'Conexión con fuentes de datos públicas y privadas para tener información ambiental actualizada en tiempo real.',
@@ -34,6 +35,7 @@ const services = [
     gradient: 'from-blue-500 to-indigo-600',
     glow: 'group-hover:shadow-blue-900/40',
     badge: 'Automatización',
+    id: 'automatizacion',
     title: 'Automatización para Consultores',
     description:
       'Flujos inteligentes que reducen el trabajo manual y aceleran los procesos de consultoría ambiental.',
@@ -49,6 +51,7 @@ const services = [
     gradient: 'from-violet-500 to-purple-600',
     glow: 'group-hover:shadow-violet-900/40',
     badge: 'Gestión Ambiental',
+    id: 'dashboards-esg',
     title: 'Dashboard ESG y Control Ambiental',
     description:
       'Ordena tus indicadores ambientales, documentos, compromisos y evidencias en un panel simple para tomar mejores decisiones, preparar reportes y responder con claridad ante clientes, licitaciones, auditorías o fiscalizaciones.',
@@ -64,6 +67,7 @@ const services = [
     gradient: 'from-sky-500 to-blue-600',
     glow: 'group-hover:shadow-sky-900/40',
     badge: 'Inteligencia Artificial',
+    id: 'ia-aplicada',
     title: 'IA Aplicada al Medio Ambiente',
     description:
       'Modelos de IA entrenados para el dominio ambiental y normativo chileno, listos para integrarse en tus procesos.',
@@ -79,6 +83,7 @@ const services = [
     gradient: 'from-teal-500 to-emerald-600',
     glow: 'group-hover:shadow-teal-900/40',
     badge: 'Desarrollo Digital',
+    id: 'desarrollo-web',
     title: 'Desarrollo Web y Plataformas',
     description:
       'Soluciones digitales a medida para empresas, consultoras e instituciones del sector ambiental chileno.',
@@ -94,6 +99,7 @@ const services = [
     gradient: 'from-green-500 to-teal-500',
     glow: 'group-hover:shadow-green-900/40',
     badge: 'GIS Territorial',
+    id: 'gis',
     title: 'Mapas, GIS y Monitoreo Territorial',
     description:
       'Visualización geoespacial de datos ambientales, proyectos y biodiversidad a nivel regional y nacional.',
@@ -329,7 +335,8 @@ function ServicesSection() {
           return (
             <div
               key={svc.title}
-              className={`group relative rounded-2xl border border-neutral-800 bg-neutral-900 p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 hover:shadow-xl ${svc.glow}`}
+              id={svc.id}
+              className={`group relative scroll-mt-28 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 hover:shadow-xl ${svc.glow}`}
             >
               {/* Icon */}
               <div
