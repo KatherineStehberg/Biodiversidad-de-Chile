@@ -4,6 +4,25 @@ import { useState } from 'react'
 import ProductSkeleton from './ProductSkeleton'
 import ProductSidePanel from './ProductSidePanel'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
+import Link from 'next/link'
+import { useHasSession } from '@/hooks/useHasSession'
+
+/** Evento que abre el formulario «Publicar producto» de SidebarFilters. */
+export const OPEN_PRODUCT_FORM_EVENT = 'marketplace:publicar-producto'
+
+function PublishProductButton() {
+  const hasSession = useHasSession()
+  const className =
+    'mt-6 inline-flex items-center rounded-full bg-green-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-500'
+  if (!hasSession) {
+    return <Link href="/registro" className={className}>+ Publicar producto</Link>
+  }
+  return (
+    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_PRODUCT_FORM_EVENT))}>
+      + Publicar producto
+    </button>
+  )
+}
 
 interface Product {
   _id: string
@@ -60,6 +79,7 @@ const ProductGrid = ({ productos, isLoading, pagination }: ProductGridProps) => 
                   <div className="text-5xl mb-4">🌿</div>
                   <p className="text-lg font-semibold text-white">No hay productos disponibles aún</p>
                   <p className="text-sm mt-2 text-gray-500">Sé el primero en publicar un producto ecológico</p>
+                  <PublishProductButton />
                 </div>
               )
               : productos.map((producto) => (

@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase'
 import { getErrorMessage } from '@/lib/utils'
 import { Session } from '@supabase/supabase-js'
 import { FiPlus } from 'react-icons/fi'
+import { OPEN_PRODUCT_FORM_EVENT } from '@/components/ui/ProductGrid'
 
 type ProductForm = {
   title: string
@@ -186,6 +187,13 @@ const SidebarFilters = () => {
       setModalOpen(true)
     }
   }
+
+  // El botón del estado vacío del catálogo (ProductGrid) también abre el formulario.
+  useEffect(() => {
+    const open = () => setModalOpen(true)
+    window.addEventListener(OPEN_PRODUCT_FORM_EVENT, open)
+    return () => window.removeEventListener(OPEN_PRODUCT_FORM_EVENT, open)
+  }, [])
 
   const cats = [
     { icon: '🌐', name: 'Todo' },
