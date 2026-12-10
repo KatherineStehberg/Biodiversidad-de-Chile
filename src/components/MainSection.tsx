@@ -98,39 +98,6 @@ const MainSection = () => {
             </Link>
           ))}
         </div>
-
-        {/* Technology CTA strip */}
-        <Link
-          href="/tecnologia"
-          className="group mt-4 flex items-center justify-between rounded-2xl border border-blue-800/30 bg-gradient-to-r from-blue-950/50 to-neutral-900/50 px-6 py-4 transition-all duration-300 hover:border-blue-700/50 hover:from-blue-950/70"
-        >
-          <div className="flex items-center gap-4">
-            <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-md shadow-black/20">
-              <Image
-                src="/assets/partnerships/aleph-server-logo.svg"
-                alt="Aleph Server"
-                width={92}
-                height={92}
-                className="h-7 w-7 object-cover object-left"
-              />
-            </div>
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-blue-400/70">
-                Alianza con Aleph Server
-              </span>
-              <p className="text-sm font-semibold text-white group-hover:text-blue-200 transition-colors duration-200">
-                Tecnología para la Sostenibilidad →
-              </p>
-              <p className="text-xs text-gray-600">
-                APIs ambientales · IA · Dashboards ESG · Automatización
-              </p>
-            </div>
-          </div>
-          <FiArrowRight
-            className="shrink-0 text-blue-500 transition-transform duration-300 group-hover:translate-x-1"
-            size={20}
-          />
-        </Link>
       </div>
     </section>
   )
