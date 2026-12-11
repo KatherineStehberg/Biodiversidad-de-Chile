@@ -37,20 +37,10 @@ export default function Footer() {
               height={48}
               className="mb-4 h-10 w-auto"
             />
-            <p className="text-sm leading-relaxed text-gray-500 mb-4">
+            <p className="text-sm leading-relaxed text-gray-500">
               Plataforma GreenTech para conectar personas, empresas e instituciones con la
               sostenibilidad ambiental.
             </p>
-            {/* Aleph alliance mark */}
-            <div className="inline-block rounded-xl bg-white px-3 py-2 shadow-md shadow-black/20">
-              <Image
-                src="/assets/partnerships/aleph-server-logo.svg"
-                alt="Aleph Server"
-                width={120}
-                height={39}
-                className="h-7 w-auto"
-              />
-            </div>
           </div>
 
           {/* Platform */}
@@ -120,13 +110,6 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 border-t border-neutral-800/60 pt-6 flex flex-col items-center justify-between gap-3 text-xs text-gray-600 sm:flex-row">
           <p>&copy; 2026 Biodiversidad.cl. Todos los derechos reservados.</p>
-          <p>
-            Desarrollo web por{' '}
-            <span className="text-orange-500">Language Center Chile Tech</span>
-            {' · '}
-            Tech por{' '}
-            <span className="text-blue-400">Aleph Server</span>
-          </p>
         </div>
       </div>
     </footer>
