@@ -7,7 +7,6 @@ const landingNavItems = [
   { label: "Inicio", href: "https://biodiversidad.cl" },
   { label: "¿Para quién?", href: "/landing#para-quien" },
   { label: "¿Qué incluye?", href: "/landing#que-incluye" },
-  { label: "Planes", href: "/landing#planes" },
   { label: "FAQ", href: "/landing#faq" },
 ];
 

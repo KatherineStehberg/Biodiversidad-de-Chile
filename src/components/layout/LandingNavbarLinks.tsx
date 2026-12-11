@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaBook, FaIdBadge, FaUserTie, FaQuestionCircle } from "react-icons/fa";
+import { FaBook, FaUserTie, FaQuestionCircle } from "react-icons/fa";
 
 const landingNavItems = [
   { label: "Inicio", href:"https://biodiversidad.cl" },
   { label: "¿Para quién?", href: "/landing#para-quien", icon: <FaUserTie /> },
   { label: "¿Qué incluye?", href: "/landing#que-incluye", icon: <FaBook /> },
-  { label: "Planes", href: "/landing#planes", icon: <FaIdBadge /> },
   { label: "FAQ", href: "/landing#faq", icon: <FaQuestionCircle /> },
 ];
 
