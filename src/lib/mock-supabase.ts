@@ -318,12 +318,23 @@ const mockAuth = {
 }
 
 // ── Storage mock ───────────────────────────────────────────
+const mockCVs = new Map<string, Blob>()
+
 const mockStorage = {
   from: (bucket: string) => {
-    void bucket
     return {
+      list: async (path: string) => ({
+        data: bucket === 'consultant-cvs' && mockCVs.has(`${path}/cv`) ? [{ name: 'cv' }] : [],
+        error: null,
+      }),
+      download: async (path: string) => {
+        const file = bucket === 'consultant-cvs' ? mockCVs.get(path) : undefined
+        return file
+          ? { data: file, error: null }
+          : { data: null, error: new Error('Archivo no encontrado') }
+      },
       upload: async (path: string, file: unknown) => {
-        void file
+        if (bucket === 'consultant-cvs' && file instanceof Blob) mockCVs.set(path, file)
         return { data: { path }, error: null }
       },
       getPublicUrl: (path: string) => {
