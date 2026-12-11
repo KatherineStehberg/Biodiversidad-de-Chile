@@ -8,6 +8,17 @@ import ProfileLayout from '@/components/layout/ProfileLayout'
 import { FaLinkedin, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa'
 import { FiUpload, FiFileText, FiExternalLink } from 'react-icons/fi'
 
+const CV_BUCKET = 'consultant-cvs'
+const CV_TYPES = [
+  ['pdf', 'application/pdf'],
+  ['doc', 'application/msword'],
+  ['docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+] as const
+
+function cvPath(userId: string) {
+  return `${userId}/cv`
+}
+
 export default function ProfessionalProfilePage() {
   return (
     <ProfileLayout>
@@ -22,6 +33,9 @@ function ProfessionalForm() {
   const [saving, setSaving] = useState(false)
   const [uploadingCV, setUploadingCV] = useState(false)
   const [message, setMessage] = useState('')
+  const [cvMessage, setCVMessage] = useState('')
+  const [hasPrivateCV, setHasPrivateCV] = useState(false)
+  const [downloadingCV, setDownloadingCV] = useState(false)
   const cvInputRef = useRef<HTMLInputElement>(null)
 
   const [role, setRole] = useState('user')
@@ -44,7 +58,7 @@ function ProfessionalForm() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) return
 
-      const [userRes, consultorRes] = await Promise.all([
+      const [userRes, consultorRes, cvRes] = await Promise.all([
         supabase
           .from('usuarios')
           .select('tipo_usuario,linkedin_url,instagram_url,facebook_url,tiktok_url')
@@ -55,10 +69,12 @@ function ProfessionalForm() {
           .select('especialidad,experiencia,cv_url,portfolio_url,certificaciones')
           .eq('usuario_id', user.id)
           .single(),
+        supabase.storage.from(CV_BUCKET).list(user.id, { search: 'cv' }),
       ])
 
       const userData = userRes.data
       const consultantData = consultorRes.data
+      setHasPrivateCV(cvRes.data?.some(file => file.name === 'cv') ?? false)
 
       if (userData?.tipo_usuario) {
         setRole(userData.tipo_usuario === 'consultor' ? 'consultant' : userData.tipo_usuario)
@@ -84,20 +100,55 @@ function ProfessionalForm() {
 
   async function handleCVUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
+    e.target.value = ''
     if (!file) return
+
+    const extension = file.name.split('.').pop()?.toLowerCase()
+    const contentType = CV_TYPES.find(([suffix]) => suffix === extension)?.[1]
+    if (!contentType || file.size === 0 || file.size > 10 * 1024 * 1024) {
+      setCVMessage('Selecciona un PDF, DOC o DOCX de hasta 10 MB.')
+      return
+    }
+
     setUploadingCV(true)
+    setCVMessage('')
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('Sin sesión')
-      const path = `cvs/${user.id}/${Date.now()}-${file.name}`
-      const { error } = await supabase.storage.from('documentos').upload(path, file)
+      const { error } = await supabase.storage.from(CV_BUCKET).upload(cvPath(user.id), file, {
+        contentType,
+        cacheControl: '0',
+        upsert: true,
+      })
       if (error) throw error
-      const { data: { publicUrl } } = supabase.storage.from('documentos').getPublicUrl(path)
-      setFormData(prev => ({ ...prev, cv_url: publicUrl }))
+      setHasPrivateCV(true)
+      setCVMessage('CV guardado.')
     } catch (err) {
-      setMessage('Error al subir CV: ' + getErrorMessage(err, 'intenta de nuevo'))
+      setCVMessage('Error al subir CV: ' + getErrorMessage(err, 'intenta de nuevo'))
     } finally {
       setUploadingCV(false)
+    }
+  }
+
+  async function handleCVDownload() {
+    setDownloadingCV(true)
+    setCVMessage('')
+    try {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) throw new Error('Sin sesión')
+      const { data, error } = await supabase.storage.from(CV_BUCKET).download(cvPath(user.id))
+      if (error) throw error
+      const extension = CV_TYPES.find(([, mime]) => mime === data.type)?.[0]
+      const url = URL.createObjectURL(data)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = extension ? `CV.${extension}` : 'CV'
+      link.click()
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch (err) {
+      setCVMessage('Error al descargar CV: ' + getErrorMessage(err, 'intenta de nuevo'))
+    } finally {
+      setDownloadingCV(false)
     }
   }
 
@@ -212,6 +263,17 @@ function ProfessionalForm() {
             <div>
               <label className="block text-sm text-gray-300 mb-1.5">Currículum Vitae (CV)</label>
               <div className="space-y-2">
+                {hasPrivateCV && (
+                  <button
+                    type="button"
+                    onClick={handleCVDownload}
+                    disabled={uploadingCV || downloadingCV}
+                    className="flex items-center gap-2 px-3 py-2 bg-green-900/20 border border-green-800/30 rounded-lg text-sm text-green-400 hover:text-green-300 transition w-fit"
+                  >
+                    <FiFileText size={14} />
+                    {downloadingCV ? 'Descargando...' : 'Descargar CV adjunto'}
+                  </button>
+                )}
                 {formData.cv_url && (
                   <a
                     href={formData.cv_url}
@@ -220,7 +282,7 @@ function ProfessionalForm() {
                     className="flex items-center gap-2 px-3 py-2 bg-green-900/20 border border-green-800/30 rounded-lg text-sm text-green-400 hover:text-green-300 transition w-fit"
                   >
                     <FiFileText size={14} />
-                    <span>Ver CV actual</span>
+                    <span>Ver enlace de CV</span>
                     <FiExternalLink size={12} />
                   </a>
                 )}
@@ -228,17 +290,20 @@ function ProfessionalForm() {
                   <button
                     type="button"
                     onClick={() => cvInputRef.current?.click()}
-                    disabled={uploadingCV}
+                    disabled={uploadingCV || downloadingCV}
                     className="flex items-center gap-2 px-4 py-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-gray-300 rounded-lg text-sm transition disabled:opacity-50"
                   >
                     <FiUpload size={14} />
-                    {uploadingCV ? 'Subiendo...' : 'Subir PDF / Word'}
+                    {uploadingCV ? 'Subiendo...' : hasPrivateCV ? 'Reemplazar CV' : 'Adjuntar CV'}
                   </button>
                   <input ref={cvInputRef} type="file" accept=".pdf,.doc,.docx"
                     onChange={handleCVUpload} className="hidden" />
-                  <span className="text-gray-600 text-xs">o pega un enlace directo</span>
+                  <span className="text-gray-400 text-xs">PDF o Word, hasta 10 MB. El adjunto es privado.</span>
                 </div>
+                {cvMessage && <p role="status" className="text-sm text-gray-300">{cvMessage}</p>}
+                <label htmlFor="external-cv" className="block text-xs text-gray-400">Enlace público de CV (opcional)</label>
                 <input
+                  id="external-cv"
                   type="url"
                   value={formData.cv_url}
                   onChange={e => setFormData({ ...formData, cv_url: e.target.value })}
